@@ -44,6 +44,7 @@ posts = [
     },
 ]
 
+
 def index(request):
     template_name = 'blog/index.html'
     context = {
@@ -52,28 +53,26 @@ def index(request):
 
     return render(request, template_name, context)
 
+
 def post_detail(request, id):
     current_post = None
-
     for post in posts:
         if post['id'] == id:
             current_post = post
             break
-
     if current_post is None:
         raise Http404
-    
+
     template_name = 'blog/detail.html'
     context = {
         'post': post,
     }
-
     return render(request, template_name, context)
+
 
 def category_posts(request, category_slug):
     template_name = 'blog/category.html'
     context = {
         'slug': category_slug,
     }
-
     return render(request, template_name, context)
